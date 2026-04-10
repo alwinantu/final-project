@@ -1,0 +1,18 @@
+
+<section class="product-section">
+  <div class="section-heading">
+    <h1>Available Vehicles</h1>
+   
+  </div>
+  <div class="container d-flex justify-content-evenly">
+    <div class="row pt-5 pb-5 g-5">
+      @for (item of item; track item.id) {
+        <div class="col-4">
+          <app-card [product]="item"></app-card>
+        </div>
+      } @empty {
+        <li>There are no items.</li>
+      }
+    </div>
+  </div>
+</section>

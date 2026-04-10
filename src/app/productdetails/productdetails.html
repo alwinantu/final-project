@@ -1,0 +1,91 @@
+<div class="product-detail-container">
+  <!-- Loading State -->
+  @if (loading) {
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <p>Loading car details...</p>
+    </div>
+  }
+
+  <!-- Error State -->
+  @if (error && !loading) {
+    <div class="error-message">
+      <p>{{ error }}</p>
+      <button class="btn-back" (click)="goBack()">Go Back</button>
+      <button class="btn-retry" (click)="retry()">Retry</button>
+    </div>
+  }
+
+  <!-- Product Detail -->
+  @if (product && !loading) {
+    <div class="detail-content">
+      <button class="btn-back" (click)="goBack()">← Back to Products</button>
+
+      <div class="detail-layout">
+        <!-- Fixed Product Image -->
+        <div class="image-section-fixed">
+          <div class="product-image-large">
+            <img [src]="product.image" [alt]="product.title" (error)="onImageError($event)" />
+          </div>
+        </div>
+
+        <!-- Scrollable Product Info -->
+        <div class="info-section-scrollable">
+          <h1 class="product-title">{{ product.title }}</h1>
+
+          <div class="product-details">
+            <div class="detail-item">
+              <span class="detail-label">Price:</span>
+              <span class="detail-value price-highlight">${{ product.price }}</span>
+            </div>
+            @if (product.rating?.rate) {
+              <div class="detail-item">
+                <span class="detail-label">Rating:</span>
+                <span class="detail-value">
+                  ⭐ {{ product.rating.rate }} ({{ product.rating.count }} reviews)
+                </span>
+              </div>
+            }
+            <div class="detail-item">
+              <span class="detail-label">Category:</span>
+              <span class="detail-value">Luxury Car</span>
+            </div>
+          </div>
+
+          <p class="product-description">
+            {{ product.description }}
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons">
+            <button class="btn-buy-now" (click)="buyNow()">
+              Buy Now
+            </button>
+            <button class="btn-add-cart">
+              Add to Cart
+            </button>
+          </div>
+
+          @if (message) {
+            <div class="success-message">
+              <p>{{ message }}</p>
+            </div>
+          }
+
+          <!-- Features -->
+          <div class="features-section">
+            <h3>Key Features</h3>
+            <ul class="features-list">
+              <li>Premium Quality Vehicle</li>
+              <li>Advanced Safety Features</li>
+              <li>Fuel Efficient Engine</li>
+              <li>Modern Design & Comfort</li>
+              <li>Comprehensive Warranty</li>
+              <li>24/7 Roadside Assistance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>
